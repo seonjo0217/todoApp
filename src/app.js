@@ -7,7 +7,29 @@ import {
   reorderTodos,
 } from './todo.js';
 
-let state = { todos: [], filter: 'all' };
+const STORAGE_KEY = 'todoApp.state.v1';
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return { todos: [], filter: 'all' };
+    const parsed = JSON.parse(raw);
+    return {
+      todos: Array.isArray(parsed.todos) ? parsed.todos : [],
+      filter: ['all', 'active', 'completed'].includes(parsed.filter) ? parsed.filter : 'all',
+    };
+  } catch {
+    return { todos: [], filter: 'all' };
+  }
+}
+
+function saveState(s) {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({ todos: s.todos, filter: s.filter }));
+  } catch {}
+}
+
+let state = loadState();
 
 const form = document.getElementById('add-form');
 const input = document.getElementById('input');
@@ -17,6 +39,7 @@ const filters = document.getElementById('filters');
 
 function setState(next) {
   state = next;
+  saveState(state);
   render();
 }
 

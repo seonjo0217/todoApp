@@ -30,3 +30,8 @@ todoApp/
 - 전체 / 미완료 / 완료 필터
 - 드래그 앤 드롭으로 순서 변경
 - 남은 항목 / 완료 / 전체 개수 표시
+- **브라우저 localStorage에 JSON으로 자동 저장** — 새로고침해도 데이터가 남아 있습니다 (저장 키: `todoApp.state.v1`)
+
+## 데이터 초기화
+
+브라우저 개발자 도구(F12) → Application 탭 → Local Storage → 해당 사이트 → `todoApp.state.v1` 항목 삭제 후 새로고침
