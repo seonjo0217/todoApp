@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <title>할 일 목록</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-slate-50 text-slate-900">
+    <main class="mx-auto mt-12 w-[480px] rounded-xl bg-white p-6 shadow">
+      <h1 class="mb-4 text-2xl font-bold">할 일 목록</h1>
+
+      <form id="add-form" class="mb-4 flex gap-2">
+        <input
+          id="input"
+          type="text"
+          placeholder="할 일을 입력하세요"
+          class="flex-1 rounded border border-slate-300 px-3 py-2 outline-none focus:border-blue-500"
+          autocomplete="off"
+        />
+        <button
+          type="submit"
+          class="rounded bg-blue-500 px-4 py-2 font-medium text-white hover:bg-blue-600"
+        >
+          추가
+        </button>
+      </form>
+
+      <div id="filters" class="mb-3 flex gap-2 text-sm">
+        <button data-filter="all" class="rounded px-3 py-1 bg-slate-200">전체</button>
+        <button data-filter="active" class="rounded px-3 py-1 bg-slate-100">미완료</button>
+        <button data-filter="completed" class="rounded px-3 py-1 bg-slate-100">완료</button>
+      </div>
+
+      <ul id="list" class="space-y-1"></ul>
+
+      <p id="counter" class="mt-4 text-sm text-slate-600"></p>
+    </main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+package.json
+package-lock.json
+tests/
+.claude/
+.DS_Store
+requirements.md
+work-plan.md
